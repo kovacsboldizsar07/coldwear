@@ -1,7 +1,8 @@
 /** Exit popup offer: free shipping in exchange for a newsletter sign-up. Shared by browser and server. */
-export const NEWSLETTER_CONSENT_VERSION = "coldwear-newsletter-2026-11-24";
+import { OPERATOR } from "@/lib/operator";
+export const NEWSLETTER_CONSENT_VERSION = "coldwear-newsletter-2026-12-03";
 export const NEWSLETTER_CONSENT_TEXT =
-  "Feliratkozom a ColdWear hírlevelére: hozzájárulok, hogy a Lovery Gifts Kft. az e-mail címemet ajánlatok, kuponok és újdonságok küldésére kezelje. Bármikor leiratkozhatok a levelek alján lévő linkkel vagy a coldwear26@gmail.com címen.";
+  `Feliratkozom a ColdWear hírlevelére: hozzájárulok, hogy a ColdWear üzemeltetője (${OPERATOR.name}) az e-mail címemet ajánlatok, kuponok és újdonságok küldésére kezelje. Bármikor leiratkozhatok a levelek alján lévő linkkel vagy a ${OPERATOR.email} címen.`;
 /** Shown only after a successful sign-up; the code itself must exist in Shopify (free shipping, combinable with product discounts). */
 export const DEFAULT_SIGNUP_COUPON = "INGYENSZALLITAS";
 export const SIGNUP_STORAGE_KEY = "cw_signup";
