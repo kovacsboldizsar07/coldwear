@@ -30,7 +30,7 @@ export function pageHead(title: string, description: string, path: string, image
 
 export function productSchema(product: Product, path: string) {
   const url = new URL(path, SITE_URL).href;
-  const variants = product.variants.nodes.filter(v => Number.isFinite(Number(v.price.amount)) && Number(v.price.amount) > 0);
+  const variants = product.variants.nodes.filter(v => Number.isFinite(Number(v.price.amount)) && Number(v.price.amount) > 0 && v.availableForSale !== false);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',

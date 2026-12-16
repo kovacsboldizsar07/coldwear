@@ -24,8 +24,8 @@ const STEPS = [
 function GloveCalc() {
   const [cm, setCm] = useState(19.5);
   const size = gloveSizeFor(cm);
-  const set = (v: number) => setCm(Math.min(25, Math.max(16, Math.round(v * 2) / 2)));
-  const pct = ((cm - 16) / 9) * 100;
+  const set = (v: number) => setCm(Math.min(23, Math.max(16, Math.round(v * 2) / 2)));
+  const pct = ((cm - 16) / 7) * 100;
   return (
     <div>
       <ol className="mb-6 space-y-3">
@@ -47,20 +47,20 @@ function GloveCalc() {
           </div>
         </div>
         <input
-          type="range" min={16} max={25} step={0.5} value={cm}
+          type="range" min={16} max={23} step={0.5} value={cm}
           onChange={(e) => set(Number(e.target.value))}
           aria-label="Tenyérkörméret centiméterben"
           className="mt-5 w-full accent-[var(--color-signal)]"
           style={{ background: `linear-gradient(to right, var(--color-signal) ${pct}%, var(--color-line) ${pct}%)`, height: 6, borderRadius: 999, appearance: 'none' }}
         />
-        <div className="mt-2 flex justify-between text-xs text-text-muted"><span>16 cm</span><span>25 cm</span></div>
+        <div className="mt-2 flex justify-between text-xs text-text-muted"><span>16 cm</span><span>23 cm</span></div>
 
         <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl bg-signal-soft p-3 text-left sm:p-4">
           <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-signal text-3xl font-extrabold text-on-signal">{size}</span>
           <div className="min-w-0">
             <p className="text-lg font-extrabold">A te méreted: {size}</p>
             <p className="mt-1 text-sm text-text-muted">
-              {cm < 17 ? 'Kisebb a tartománynál – az S lesz a legszorosabb.' : cm > 24 ? 'Nagyobb a tartománynál – az XXL a legbővebb méretünk.' : 'Két méret határán mindig a nagyobbat ajánljuk.'}
+              {cm < 17 ? 'Kisebb kézre az M a legkisebb méretünk, kicsit lazábban állhat.' : cm > 22 ? 'Nagyobb kézre az XL a legnagyobb méretünk, szorosabban fog simulni.' : 'Két méret határán mindig a nagyobbat ajánljuk.'}
             </p>
           </div>
           <Button type="button" onClick={() => pick('glove', size)} className="col-span-2 h-12 w-full rounded-full px-4 font-extrabold">
