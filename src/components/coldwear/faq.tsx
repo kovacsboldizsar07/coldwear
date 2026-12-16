@@ -1,4 +1,5 @@
 import { giftActive } from '@/lib/gift-offer';
+import { XMAS_LINE, xmasDeliveryActive } from '@/lib/christmas-delivery';
 // While the gift offer runs the 3-pair package has no sock, so the sock-gift answers are hidden.
 const SOCK_GIFT_QUESTIONS = new Set(['Hogyan kapom meg az ajándék zoknit?', 'Hogyan válasszak zokniméretet?']);
 import { Link } from '@tanstack/react-router';
@@ -34,7 +35,7 @@ const FAQ_GROUPS = [
     title: 'Szállítás és fizetés',
     items: [
       { question: 'Mennyi a szállítás, és mikor lehet ingyenes?', answer: 'A szállítás 990 Ft. 3 terméktől ingyenes, és a zokni is beleszámít, így a 3 kesztyűs csomag és például 2 kesztyű + 1 zokni is ingyen megy. A kedvezményt a pénztár automatikusan levonja, kód nem kell hozzá.' },
-      { question: 'Mikor és hogyan érkezik meg a rendelésem?', answer: 'A feltüntetett szállítási idő 1–2 munkanap, GLS kézbesítéssel. Ez tájékoztató idő, nem garantált határidő. Az elérhető kézbesítési módokat és a szállítási díjat a fizetési oldalon látod.' },
+      { question: 'Mikor és hogyan érkezik meg a rendelésem?', answer: (xmasDeliveryActive()?`Karácsonyi garancia: ${XMAS_LINE} `:'')+'A feltüntetett szállítási idő 1–2 munkanap, GLS kézbesítéssel. Ez tájékoztató idő, nem garantált határidő'+(xmasDeliveryActive()?' (kivéve a fenti karácsonyi garanciát)':'')+'. Az elérhető kézbesítési módokat és a szállítási díjat a fizetési oldalon látod.' },
       { question: 'Hogyan tudok fizetni? Van utánvét?', answer: 'A rendeléshez ténylegesen elérhető fizetési módokat a fizetési oldalon találod. Ha az utánvét választható, annak díját és feltételeit is ott ellenőrizd a rendelés véglegesítése előtt.' },
       { question: 'Hol ellenőrizhetem a rendelés részleteit?', answer: 'Rendelés előtt a kosárban ellenőrizheted a termékeket, méreteket és kedvezményeket. A szállítási díjjal együtt számított végösszeget a fizetési oldal mutatja. Rendelés után őrizd meg a visszaigazolást és a rendelési azonosítót.' },
     ],
