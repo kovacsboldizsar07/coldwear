@@ -1,10 +1,11 @@
 export const GLOVE_SIZES = [
-  { size: 'S', palm: [17, 18], width: [7, 7.5] },
-  { size: 'M', palm: [18, 19], width: [7.5, 8] },
+  { size: 'M', palm: [17, 19], width: [7, 8] },
   { size: 'L', palm: [19, 20], width: [8, 9] },
   { size: 'XL', palm: [20, 22], width: [9, 10] },
-  { size: 'XXL', palm: [22, 24], width: [10, 12] },
 ] as const;
+
+/** The glove sizes on sale (S and XXL were discontinued in Dec 2026). */
+export const GLOVE_SIZE_NAMES: readonly string[] = GLOVE_SIZES.map((g) => g.size);
 
 export const SOCK_SIZES = [
   { size: '35–38', shoes: [35, 36, 37, 38] },
@@ -15,7 +16,7 @@ export const SOCK_SIZES = [
 /** Palm circumference (cm) → glove size. On a boundary the larger size wins. */
 export function gloveSizeFor(palmCm: number): string {
   const hit = GLOVE_SIZES.find((g) => palmCm < g.palm[1]);
-  return hit ? hit.size : 'XXL';
+  return hit ? hit.size : 'XL';
 }
 
 export function sockSizeFor(shoe: number): string | undefined {

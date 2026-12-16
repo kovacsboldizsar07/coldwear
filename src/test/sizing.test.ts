@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { gloveSizeFor, sockSizeFor } from '@/lib/sizing';
 
 describe('glove size calculator', () => {
-  it('17.5 cm → S', () => expect(gloveSizeFor(17.5)).toBe('S'));
+  it('17.5 cm → M', () => expect(gloveSizeFor(17.5)).toBe('M'));
+  it('16 cm → M (smallest size)', () => expect(gloveSizeFor(16)).toBe('M'));
   it('18.5 cm → M', () => expect(gloveSizeFor(18.5)).toBe('M'));
   it('19.5 cm → L', () => expect(gloveSizeFor(19.5)).toBe('L'));
   it('21 cm → XL', () => expect(gloveSizeFor(21)).toBe('XL'));
-  it('23 cm → XXL', () => expect(gloveSizeFor(23)).toBe('XXL'));
+  it('23 cm → XL (largest size)', () => expect(gloveSizeFor(23)).toBe('XL'));
   it('boundary 19 cm picks the larger size (L)', () => expect(gloveSizeFor(19)).toBe('L'));
 });
 
