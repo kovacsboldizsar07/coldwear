@@ -11,6 +11,7 @@ import { ExitPopup } from './exit-popup';
 import logo from '@/assets/coldwear-logo.webp';
 import { GiftCountdownBar, giftActive } from './gift';
 import { OPERATOR } from '@/lib/operator';
+import { XMAS_CUTOFF_LABEL, xmasDeliveryActive } from '@/lib/christmas-delivery';
 const TOP_MESSAGES=['Ingyenes szállítás 3 terméktől','Fizetés átvételkor · GLS 1–2 munkanap','14 napos pénzvisszafizetési garancia'];
 export function StoreShell({children}:{children:ReactNode}){
  const [message,setMessage]=useState(0),[menu,setMenu]=useState(false),[hydrated,setHydrated]=useState(false);const location=useLocation();const count=useCart(s=>s.cart?.totalQuantity||0);const setOpen=useCart(s=>s.setOpen);
@@ -18,6 +19,7 @@ export function StoreShell({children}:{children:ReactNode}){
  useEffect(()=>{if(hydrated)track('PageView');setMenu(false)},[location.pathname]);
  const scroll=(id:string)=>{setMenu(false);document.getElementById(id)?.scrollIntoView({behavior:'smooth'})};
  return <>{giftActive()?<GiftCountdownBar/>:<div className="bg-block text-on-block"><div className="cw-container flex h-9 items-center justify-center gap-2" aria-live="off"><Truck size={15} strokeWidth={1.75} className="shrink-0 text-signal"/><span className="truncate text-xs font-semibold sm:text-[13px]">{TOP_MESSAGES[message]}</span></div></div>}
+ {xmasDeliveryActive()&&<a href="/szallitas" className="block border-b border-line bg-surface"><div className="cw-container flex min-h-8 items-center justify-center gap-1.5 py-1 text-center text-xs font-semibold sm:text-[13px]"><span aria-hidden>🎄</span><span>Karácsonyig garantáltan megérkezik, ha {XMAS_CUTOFF_LABEL} rendelsz</span></div></a>}
  <header className="cw-nav"><div className="cw-container grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 lg:flex lg:h-[72px] lg:justify-between"><Link to="/" className="flex min-w-0 items-center" aria-label="ColdWear főoldal"><img src={logo} alt="" width={480} height={105} className="h-auto w-32 max-w-full sm:w-40"/></Link>
  <nav className="hidden items-center gap-5 lg:flex" aria-label="Főmenü"><Link to="/" className="text-sm font-semibold">Thermo kesztyű</Link><Link to="/" hash="size_chart" className="text-sm font-semibold">Mérettáblázat</Link><Link to="/visszakuldes" className="text-sm font-semibold">Garancia</Link><Link to="/kapcsolat" className="text-sm font-semibold">Kapcsolat</Link></nav>
  <div className="flex shrink-0 items-center gap-2"><Button variant="outline" aria-label="Kosár megnyitása" onClick={()=>setOpen(true)} className="h-11 gap-2 border-line px-3"><ShoppingBag strokeWidth={1.5}/><span className="hidden text-sm sm:inline">Kosár</span><span className="font-mono text-xs">({hydrated?count:0})</span></Button><Button variant="ghost" size="icon" aria-label="Menü" className="lg:hidden" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</Button></div></div>

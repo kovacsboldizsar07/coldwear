@@ -1,4 +1,5 @@
 import { useEffect,useRef,useState } from 'react';
+import { xmasDeliveryActive } from '@/lib/christmas-delivery';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Lock, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -68,7 +69,7 @@ export function ThermoProductPage({prices}:{prices?:BundlePrice[]|undefined}={})
   <div className="min-w-0">
    {giftActive()&&<GiftStrip/>}
    <h1 className="mt-3 text-[26px] font-extrabold leading-[1.12] sm:mt-3 sm:text-4xl lg:text-[40px]">{giftActive()?<span className={headline?'':'invisible'}>{GIFT_HEADLINES[headline??'phone']}</span>:HEADLINES[angle]}</h1>
-   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted"><strong className="text-xl font-extrabold text-text tabular-nums">{single?<>{money(single)}<span className="text-sm font-semibold text-text-muted"> / pár</span></>:<span className="inline-block h-6 w-28 animate-pulse rounded-md bg-line align-middle" aria-label="Ár betöltése"/>}</strong><span className="flex items-center gap-1.5"><Lock size={14} className="text-signal-text"/>Fizetés átvételkor</span><span className="flex items-center gap-1.5"><Truck size={14} className="text-signal-text"/>GLS 1–2 nap</span></div>
+   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-muted"><strong className="text-xl font-extrabold text-text tabular-nums">{single?<>{money(single)}<span className="text-sm font-semibold text-text-muted"> / pár</span></>:<span className="inline-block h-6 w-28 animate-pulse rounded-md bg-line align-middle" aria-label="Ár betöltése"/>}</strong><span className="flex items-center gap-1.5"><Lock size={14} className="text-signal-text"/>Fizetés átvételkor</span><span className="flex items-center gap-1.5"><Truck size={14} className="text-signal-text"/>{xmasDeliveryActive()?'Karácsonyig megérkezik':'GLS 1–2 nap'}</span></div>
    <div className="mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-3 lg:grid-cols-2">{BENEFITS.map((b,i)=><span key={b} className={`items-center gap-2 rounded-full bg-signal-soft px-2.5 py-2 text-xs sm:px-3 sm:text-sm font-semibold ${i<3?'flex':'hidden lg:flex'}`}><span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-signal text-on-signal"><Check size={12} strokeWidth={3}/></span>{b}</span>)}</div>
    <div className="mt-4 sm:mt-5"><BundleSelector initialPrices={prices}/></div>
    <div className="mt-6 rounded-2xl bg-signal-soft p-4"><p className="font-bold">Vékony, mégis meleg.</p><p className="mt-1.5 text-sm leading-6 text-text-muted">Vezetés közben érzed benne a kormányt. Ha megállsz és csörög a telefon, nem kell levenned. A kötött kesztyűn átfúj a szél, a síkesztyűben semmit nem tudsz csinálni. Ez a kettő között van.</p></div>

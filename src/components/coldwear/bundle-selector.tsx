@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { XMAS_SHORT, xmasDeliveryActive } from '@/lib/christmas-delivery';
 import { useQuery } from '@tanstack/react-query';
 import { Lock, Truck, Ruler, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -58,7 +59,7 @@ export function BundleSelector({initialPrices}:{initialPrices?:BundlePrice[]|und
   <Button id="cw_main_cta" className="mt-5 h-14 w-full flex-col gap-0.5 rounded-full text-base font-extrabold sm:flex-row sm:gap-2" disabled={!glove||busy} onClick={submit}>{busy?'FRISSÍTÉS…':'KOSÁRBA TESZEM'}{total&&!busy?<span className="text-sm font-semibold opacity-80">· {total}</span>:null}</Button>
   <p aria-live="polite" className="mt-2 min-h-5 text-center text-sm text-signal-text">{glove&&!allSizes?'Válaszd ki minden pár méretét'+(withSock?' és a zokni méretét.':'.'):''}</p>
   {!glove&&<p className="text-center text-sm text-text-muted">{!ready||isPending?'A termékek betöltése…':isError?'A termékek betöltése nem sikerült.':'Még nincs elérhető termék az áruházban.'}</p>}
-  <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-text-muted sm:text-sm">{[[Lock,'Fizetés átvételkor'],[Truck,'GLS, 1–2 munkanap'],[ShieldCheck,'14 napos pénzvisszafizetési garancia']].map(([Icon,l])=>{const I=Icon as typeof Lock;return <span key={String(l)} className="flex items-center gap-1.5"><I size={15} className="shrink-0 text-signal-text"/>{String(l)}</span>})}</div>
+  <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-text-muted sm:text-sm">{[[Lock,'Fizetés átvételkor'],[Truck,xmasDeliveryActive()?XMAS_SHORT:'GLS, 1–2 munkanap'],[ShieldCheck,'14 napos pénzvisszafizetési garancia']].map(([Icon,l])=>{const I=Icon as typeof Lock;return <span key={String(l)} className="flex items-center gap-1.5"><I size={15} className="shrink-0 text-signal-text"/>{String(l)}</span>})}</div>
   {sticky&&total&&<div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-surface px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:hidden"><div><p className="text-xs text-text-muted">{bundle} kesztyű{withSock?' + zokni':''}{gift?' + 🎁 ajándék':''}</p><strong className="text-signal-text">{total}</strong></div><Button className="h-12 rounded-full px-6 text-base font-extrabold" onClick={submit} disabled={busy||!glove}>KOSÁRBA</Button></div>}
  </div>;
 }
