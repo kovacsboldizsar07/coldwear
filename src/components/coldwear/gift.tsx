@@ -5,10 +5,10 @@ import { track } from '@/lib/track';
 
 // Guaranteed winter surprise gift in every package. The value claims must stay true and provable:
 // "min. X Ft" is the gift's regular gross price in the ColdWear webshop, and the shop keeps that listing as proof.
-// The offer ends on 10 December 2026 at midnight, Budapest time.
+// The offer ends on 31 December 2026 at midnight, Budapest time (GIFT_END in lib/gift-offer).
 import { GIFT_END, giftActive, giftMinimum } from '@/lib/gift-offer';
 export { GIFT_END, giftActive, giftMinimum };
-export const GIFT_END_LABEL = 'december 21.';
+export const GIFT_END_LABEL = 'december 31.';
 const ft = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} Ft`;
 export function giftLabel(count: number) {
   return `min. ${ft(giftMinimum(count))} értékű téli meglepetés ajándék`;
@@ -136,7 +136,7 @@ export function GiftSection() {
 
           <p className="mt-5 text-xs leading-5 text-on-block-muted">
             Az ajándék értéke a ColdWear webshopban feltüntetett szokásos bruttó eladási ár alapján értendő. Az ajánlat a készlet erejéig, de legkésőbb
-            2026. december 21. éjfélig leadott rendelésekre érvényes. Az ajándék összeállítását mi választjuk ki. Elállás esetén az ajándékot is vissza kell küldeni.
+            2026. december 31. éjfélig leadott rendelésekre érvényes. Az ajándék összeállítását mi választjuk ki. Elállás esetén az ajándékot is vissza kell küldeni.
           </p>
         </div>
       </div>

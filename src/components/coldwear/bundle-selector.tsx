@@ -9,6 +9,7 @@ import { useCart } from '@/stores/cart';
 import { track } from '@/lib/track';
 import { GLOVE_SIZE_NAMES, gloveVariantFor } from '@/lib/sizing';
 import { giftActive, giftShortLabel } from '@/components/coldwear/gift';
+import { XMAS_NOTICE_BODY, XMAS_NOTICE_TITLE, xmasNoticeActive } from '@/lib/christmas-shipping';
 export const catalogOptions={queryKey:['coldwear-catalog'],queryFn:()=>getCatalog(),staleTime:60_000};
 const GIFT_OPTIONS=[{count:1,title:'1 KESZTYŰ + AJÁNDÉK',sub:'1 pár · + szállítási díj'},{count:2,title:'2 KESZTYŰ + AJÁNDÉK',sub:'2 pár · egy neked, egy ajándékba',badge:'AJÁNLOTT'},{count:3,title:'3 KESZTYŰ + AJÁNDÉK',sub:'3 pár · ingyenes szállítás',badge:'LEGNAGYOBB AJÁNDÉK'}];
 const PLAIN_OPTIONS=[{count:1,title:'1 KESZTYŰ',sub:'1 pár · + szállítási díj'},{count:2,title:'2 KESZTYŰ',sub:'2 pár · egy neked, egy ajándékba',badge:'AJÁNLOTT'},{count:3,title:'3 KESZTYŰ + AJÁNDÉK ZOKNI',sub:'3 pár + 1 zokni ajándékba · ingyenes szállítás',badge:'LEGJOBB ÁR'}];
@@ -58,6 +59,7 @@ export function BundleSelector({initialPrices}:{initialPrices?:BundlePrice[]|und
   </div>
   <Button id="cw_main_cta" className="mt-5 h-14 w-full flex-col gap-0.5 rounded-full text-base font-extrabold sm:flex-row sm:gap-2" disabled={!glove||busy} onClick={submit}>{busy?'FRISSÍTÉS…':'KOSÁRBA TESZEM'}{total&&!busy?<span className="text-sm font-semibold opacity-80">· {total}</span>:null}</Button>
   <p aria-live="polite" className="mt-2 min-h-5 text-center text-sm text-signal-text">{glove&&!allSizes?'Válaszd ki minden pár méretét'+(withSock?' és a zokni méretét.':'.'):''}</p>
+  {xmasNoticeActive()&&<div role="note" className="mt-1 flex items-start gap-2.5 rounded-2xl border border-line bg-surface p-3 text-left"><span className="text-lg leading-5" aria-hidden>📦</span><p className="text-xs leading-5 text-text-muted"><strong className="block text-sm text-text">{XMAS_NOTICE_TITLE}</strong>{XMAS_NOTICE_BODY}</p></div>}
   {!glove&&<p className="text-center text-sm text-text-muted">{!ready||isPending?'A termékek betöltése…':isError?'A termékek betöltése nem sikerült.':'Még nincs elérhető termék az áruházban.'}</p>}
   <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-text-muted sm:text-sm">{[[Lock,'Fizetés átvételkor'],[Truck,'GLS, 1–2 munkanap'],[ShieldCheck,'14 napos pénzvisszafizetési garancia']].map(([Icon,l])=>{const I=Icon as typeof Lock;return <span key={String(l)} className="flex items-center gap-1.5"><I size={15} className="shrink-0 text-signal-text"/>{String(l)}</span>})}</div>
   {sticky&&total&&<div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-surface px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] lg:hidden"><div><p className="text-xs text-text-muted">{bundle} kesztyű{withSock?' + zokni':''}{gift?' + 🎁 ajándék':''}</p><strong className="text-signal-text">{total}</strong></div><Button className="h-12 rounded-full px-6 text-base font-extrabold" onClick={submit} disabled={busy||!glove}>KOSÁRBA</Button></div>}
